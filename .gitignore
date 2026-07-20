@@ -1,0 +1,14 @@
+# Dependências — reconstruídas com "npm install", não precisam ir pro Git
+node_modules/
+
+# Saídas geradas pelos testes — recriadas a cada execução, não são código-fonte
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+blob-report/
+playwright/.cache/
+
+# Arquivos de ambiente com dados sensíveis (caso venha a usar no futuro)
+.env
+.env.local

@@ -1,0 +1,42 @@
+name: Testes Playwright - BugBank
+
+# Roda automaticamente sempre que houver push ou pull request
+# nas branches main/master — nenhuma ação manual necessária.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    # Roda numa máquina virtual limpa do GitHub, com Ubuntu.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Baixa o código do repositório para dentro da máquina virtual.
+      - uses: actions/checkout@v4
+
+      # Instala o Node.js na versão especificada.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+ 
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar browsers do Playwright
+        run: npx playwright install --with-deps chromium
+
+      # Roda de fato os testes.
+      - name: Rodar testes
+        run: npx playwright test
+
+      - name: Salvar relatório HTML
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
